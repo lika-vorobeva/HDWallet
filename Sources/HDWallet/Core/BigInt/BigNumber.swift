@@ -8,7 +8,7 @@
 
 import Foundation
 
-public struct BigNumber {
+public struct BigNumber: Sendable {
     public var int32: Int32
     public var data: Data
     

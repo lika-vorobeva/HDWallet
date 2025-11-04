@@ -16,7 +16,7 @@ private let SIGHASH_ANYONECANPAY: UInt8 = 0x80 // 10000000
 
 private let SIGHASH_OUTPUT_MASK: UInt8 = 0x1f // 00011111
 
-public struct SighashType {
+public struct SighashType: Sendable {
     fileprivate let uint8: UInt8
     init(_ uint8: UInt8) {
         self.uint8 = uint8
@@ -42,7 +42,7 @@ public struct SighashType {
         return (self.uint8 & SIGHASH_ANYONECANPAY) != 0
     }
     
-    public struct BCH {
+    public struct BCH: Sendable {
         public static let ALL: SighashType = SighashType(SIGHASH_FORK_ID + SIGHASH_ALL) // 01000001
         public static let NONE: SighashType = SighashType(SIGHASH_FORK_ID + SIGHASH_NONE) // 01000010
         public static let SINGLE: SighashType = SighashType(SIGHASH_FORK_ID + SIGHASH_SINGLE) // 01000011

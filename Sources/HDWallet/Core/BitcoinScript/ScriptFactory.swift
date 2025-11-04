@@ -204,7 +204,7 @@ public extension ScriptFactory.HashedTimeLockedContract {
 
 }
 
-public class HashOperator {
+public class HashOperator: @unchecked Sendable {
     public static let SHA256: HashOperator = HashOperatorSha256()
     public static let HASH160: HashOperator = HashOperatorHash160()
 
@@ -214,7 +214,7 @@ public class HashOperator {
     fileprivate init() {}
 }
 
-final public class HashOperatorSha256: HashOperator {
+final public class HashOperatorSha256: HashOperator, @unchecked Sendable {
     override public var opcode: OpCode { return .OP_SHA256 }
     override public var hashSize: Int { return 32 }
 
@@ -223,7 +223,7 @@ final public class HashOperatorSha256: HashOperator {
     }
 }
 
-final public class HashOperatorHash160: HashOperator {
+final public class HashOperatorHash160: HashOperator, @unchecked Sendable {
     override public var opcode: OpCode { return .OP_HASH160 }
     override public var hashSize: Int { return 20 }
 
@@ -240,3 +240,4 @@ private extension Date {
         return bn.data
     }
 }
+

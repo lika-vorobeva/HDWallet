@@ -8,7 +8,7 @@
 
 import Foundation
 
-fileprivate var hexPrefix = "0x"
+nonisolated(unsafe) fileprivate var hexPrefix = "0x"
 
 extension String {
     

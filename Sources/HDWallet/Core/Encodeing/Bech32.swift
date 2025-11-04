@@ -25,8 +25,8 @@ private protocol Encoding {
 
 private struct _Base58: Encoding {
     static let baseAlphabets = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
-    static var zeroAlphabet: Character = "1"
-    static var base: Int = 58
+    nonisolated(unsafe) static var zeroAlphabet: Character = "1"
+    nonisolated(unsafe) static var base: Int = 58
     
     static func sizeFromByte(size: Int) -> Int {
         return size * 138 / 100 + 1
